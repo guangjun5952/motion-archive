@@ -20,7 +20,16 @@ npm start
 
 打开 http://127.0.0.1:4180 。`setup` 下载并校验 Release 素材包，安装预览、已发布源码包、源快照和导入素材。首次运行需要网络与约 2 GB 临时可用空间（下载包约 768 MB）；安装后管理工具可离线运行。脚本拒绝覆盖已经存在的数据，请勿对正在使用的库重复执行。
 
-也可手动下载 Release 中的 `motion-library-v1.0.0.tar.gz`，核对 `release-manifest.json` 中的 SHA-256，再在全新的仓库目录解压。
+也可手动下载 Release 中的 `motion-library-v1.0.0.tar.gz`。在下载目录中运行以下命令，按系统任选一条即可。
+
+```sh
+# macOS
+shasum -a 256 motion-library-v1.0.0.tar.gz
+# Linux
+sha256sum motion-library-v1.0.0.tar.gz
+```
+
+将输出的第一列与 [release-manifest.json](release-manifest.json) 中的 `sha256` 值逐字比对。完全一致后，再将素材包解压到全新的仓库目录中。
 
 ## 功能
 
